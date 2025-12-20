@@ -9,8 +9,8 @@ limit_num_of_samples: null
 
 # Optimizer settings
 learning_rate: 2e-5 # Learning rate for optimizer
-constant_lr: True  # Whether to use constant learning rate (if no cosine scheduler)
-weight_decay: 0.1  # Weight decay coefficient
+constant_lr: False  # Whether to use constant learning rate (if no cosine scheduler)
+weight_decay: 0.1  # Weight decay coefficient 
 logging_steps: 1  # Log metrics every N training steps
 
 # Training behavior flags
@@ -25,3 +25,7 @@ temperature: 0.0  # Temperature for sampling (0.0 = greedy/deterministic)
 
 # Path to checkpoint directory to resume training from, null means start from scratch
 resume_from_checkpoint: null
+# --- ADDITIONS FOR DIFFUSION/GENERAL TRAINING ---
+batch_size: 2              # Fixed batch size for DataLoader
+num_workers: 0             # Number of data loader workers
+max_grad_norm: 1.0         # Max gradient norm for clipping

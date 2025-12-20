@@ -31,6 +31,7 @@ def get_tokenizer(cfg):
         unk_token="[UNK]",
         bos_token="BoS",
         eos_token="EoS",
+        pad_token="[PAD]",
     )
 
     return fast_tokenizer

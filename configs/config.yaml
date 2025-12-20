@@ -3,6 +3,7 @@ defaults:
 - dataset: default  # Dataset configuration to use
 - model: phi3  # Model architecture configuration to use
 - training: default  # Training hyperparameters configuration to use
+- diffusion: default # Diffusion process configuration to use
 - _self_  # This config overrides the defaults
 
 # Root directory for all working files and outputs

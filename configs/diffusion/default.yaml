@@ -1,0 +1,2 @@
+T: 1000               # Total number of diffusion timesteps (e.g., T=1000)
+max_corruption: 0.95  # Maximum corruption probability (p_T)
