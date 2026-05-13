@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//mnt/c/Users/tonyb/Documents/Bocconi/Saglietti_paper/full_traj_leaky/diffusion_efficient_p5_full_v3_best_model/eval_best_model_topkTrue_la1_le1/**)",
+      "Bash(python3 -c ' *)"
+    ]
+  }
+}

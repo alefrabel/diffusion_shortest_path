@@ -1,0 +1,13 @@
+# Directory where dataset files will be stored
+data_dir: ${working_dir}/.eff_n5_tokens
+
+# Parameters for generating graph structures
+graph_generation:
+  max_graph_depth: 7  # Maximum depth (number of layers) in generated graphs
+  max_num_nodes_per_layer: 6  # Maximum number of nodes in each graph layer
+  max_edge_cost: 5  # Maximum cost value for edges between nodes
+  connectivity_probability: 0.6  # Probability of creating edges between nodes
+
+# Parameters for generating chain-of-thought (CoT) reasoning
+cot_generation:
+  efficiency: -5  # Efficiency parameter for CoT generation, $\eta$ in the paper

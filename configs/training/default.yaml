@@ -1,0 +1,43 @@
+# Training parameters
+num_epochs: 30  # Number of training epochs to run
+tokens_per_epoch: 134217728 # Total number of tokens to process per epoch (128M tokens), set to 33554432 for 32M tokens
+tokens_per_step: 65536 # =1024 * 16  # Number of tokens to process in each training step
+max_length: 4096 # Maximum sequence length for input samples (ie context length)
+
+# Limit the maximum number of training samples to use (null = no limit, use all the tokens generated)
+limit_num_of_samples: True
+
+# Optimizer settings
+learning_rate: 1e-4 # Learning rate for optimizer
+constant_lr: True  # Whether to use constant learning rate (if no cosine scheduler)
+weight_decay: 0.1  # Weight decay coefficient 
+logging_steps: 1  # Log metrics every N training steps
+reset_scheduler: False
+
+# Training behavior flags
+train_on_cots: True  # Whether to train on chain-of-thought reasoning data
+
+# Length-handling regime — how the model learns where the answer ends:
+#   "absorbing" — canvas tail padded with EoS, attention mask all-ones,
+#                 absorbing-EoS targets weighted by absorbing_geometric_decay.
+#                 EoS is a real corruptible target. (default — matches new tree)
+#   "leak"     — canvas tail padded with [PAD], attention mask cuts off at
+#                real EoS, plain cross-entropy with [PAD] as ignore_index.
+#                Reproduces the deprecated training regime.
+length_handling: absorbing
+absorbing_geometric_decay: 1.0  # Only used in absorbing mode. 1.0 = no decay, 0.9 = 10% decay per step.
+
+# CoT redundancy
+redundacy: 0  # Number of times to multiply each CoT step deterministically. Used for Deterministic Redundancy. 0 and 1 have the same effect.
+p_redundancy: 0.0  # Probability of reinserting the path in the priority queue (ie Random Redundancy)
+
+# Sampling temperature on test set
+temperature: 0.0  # Temperature for sampling (0.0 = greedy/deterministic)
+
+# Path to checkpoint directory to resume training from, null means start from scratch
+resume_from_checkpoint: null
+# --- ADDITIONS FOR DIFFUSION/GENERAL TRAINING ---
+batch_size: 2              # Fixed batch size for DataLoader
+num_workers: 2             # Number of data loader workers
+num_proc: 4
+max_grad_norm: 1.0         # Max gradient norm for clipping
